@@ -230,6 +230,35 @@ const CheckoutPageClient = () => {
     try {
       await createSale(orderData);
       setSubmitted(true);
+
+      if (typeof window !== 'undefined') {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'purchase',
+          ecommerce: {
+            transaction_id: 'order-' + Date.now(),
+            value: Number(grandTotal) || 0,
+            currency: 'BDT',
+            shipping: Number(shippingCost) || 0,
+            tax: 0,
+            items: orderItems.map(i => ({
+              item_id: i.id,
+              item_name: i.name,
+              price: i.price,
+              quantity: i.quantity
+            }))
+          }
+        });
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Purchase', {
+            value: Number(grandTotal) || 0,
+            currency: 'BDT',
+            content_type: 'product',
+            contents: orderItems.map(i => ({ id: i.id, quantity: i.quantity }))
+          });
+        }
+      }
+
       clearCart();
     } catch (error) {
       console.error("Failed to submit order:", error);

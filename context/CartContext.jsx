@@ -93,6 +93,33 @@ export const CartProvider = ({ children }) => {
       }
       return [...prevItems, { ...itemToAdd, quantity: qty }];
     });
+
+    if (typeof window !== 'undefined') {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'add_to_cart',
+        ecommerce: {
+          currency: 'BDT',
+          value: (itemToAdd.price || 0) * qty,
+          items: [{
+            item_id: itemToAdd.id,
+            item_name: resolveItemName ? resolveItemName(itemToAdd) : itemToAdd.name,
+            price: itemToAdd.price,
+            quantity: qty
+          }]
+        }
+      });
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'AddToCart', {
+          content_name: itemToAdd.name,
+          content_ids: [itemToAdd.id],
+          content_type: 'product',
+          value: (itemToAdd.price || 0) * qty,
+          currency: 'BDT'
+        });
+      }
+    }
+
     setIsCartOpen(true);
   };
 

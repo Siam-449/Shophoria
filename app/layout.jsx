@@ -13,7 +13,7 @@ import { CategoriesProvider } from '../context/CategoriesContext.jsx';
 import MaintenanceGuard from '../components/MaintenanceGuard.jsx';
 import StructuredData from '../components/StructuredData.jsx';
 import FacebookPixel from '../components/FacebookPixel.jsx';
-import GoogleAnalytics from '../components/GoogleAnalytics.jsx';
+import GoogleTagManager from '../components/GoogleTagManager.jsx';
 import { Suspense } from 'react';
 import Script from 'next/script';
 
@@ -80,7 +80,7 @@ export default function RootLayout({ children }) {
         <Script id="shophoria-theme-init" strategy="beforeInteractive">
           {`try{var t=localStorage.getItem('shophoria-theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.classList.remove('dark');document.documentElement.style.colorScheme='light';}}catch(e){}`}
         </Script>
-        <GoogleAnalytics />
+        <GoogleTagManager />
         <Suspense fallback={null}>
           <FacebookPixel />
         </Suspense>
