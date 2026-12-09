@@ -18,18 +18,33 @@ export async function generateMetadata({ params }) {
         return {
             title: 'Product Not Found - Shophoria',
             description: "Sorry, we couldn't find the product you're looking for.",
+            robots: {
+                index: false,
+                follow: false,
+            },
         };
     }
 
     return {
         title: `${product.name} - Shophoria`,
         description: product.description,
+        robots: {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+          },
+        },
         alternates: {
           canonical: `https://www.shophoriabd.com/products/${product.slug}`
         },
         openGraph: {
             title: `${product.name} | Shophoria`,
             description: product.description,
+            url: `https://www.shophoriabd.com/products/${product.slug}`,
             images: (product.images && product.images.length > 0 ? product.images : [product.image].filter(Boolean)).map(imgUrl => ({
                 url: imgUrl,
                 width: 800,

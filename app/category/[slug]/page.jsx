@@ -12,6 +12,13 @@ export async function generateMetadata({ params }) {
   return {
     title: `${title || 'Category'} | Shophoria`,
     description: `Shop the latest ${title || 'category'} products at Shophoria with fast delivery.`,
+    robots: {
+      index: true,
+      follow: true,
+    },
+    alternates: {
+      canonical: `https://www.shophoriabd.com/category/${slug}`,
+    },
   };
 }
 
