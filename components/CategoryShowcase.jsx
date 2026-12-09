@@ -4,8 +4,6 @@ import React from 'react';
 import Link from 'next/link';
 import { useCategories } from '../context/CategoriesContext.jsx';
 
-import { motion } from 'motion/react';
-
 const toSlug = (text) => {
   if (!text) return '';
   return text
@@ -29,53 +27,23 @@ const CategoryShowcase = () => {
     return `/category/${slug}`;
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.5, ease: "easeOut" }
-    }
-  };
-
   return (
     <section className="py-8 sm:py-12 bg-white dark:bg-[#0d0c0b] transition-colors">
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          initial={{ opacity: 0, y: -10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-8 sm:mb-10"
-        >
+        <div className="text-center mb-8 sm:mb-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-black dark:text-white tracking-tight">
             Shop by Category
           </h2>
-        </motion.div>
+        </div>
 
-        {/* Categories Grid - Circular Nav Pictures in Black & White Theme */}
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="flex flex-wrap items-start justify-center gap-6 sm:gap-10 md:gap-12"
-        >
+        {/* Categories Grid - Circular Nav Pictures in Black & White Theme loaded simultaneously */}
+        <div className="flex flex-wrap items-start justify-center gap-6 sm:gap-10 md:gap-12">
           {categories.map((category, idx) => {
             const href = getHref(category);
             const imageUrl = category.image || category.navImage || category.iconUrl || category.img;
 
             return (
-              <motion.div key={category.id || category.slug || idx} variants={itemVariants}>
+              <div key={category.id || category.slug || idx}>
                 <Link
                   href={href}
                   className="group flex flex-col items-center focus:outline-none transition-transform duration-200"
@@ -83,12 +51,10 @@ const CategoryShowcase = () => {
                   {/* Circular Nav Image Frame */}
                   <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-black dark:border-white shadow-md group-hover:scale-105 transition-all duration-300 bg-neutral-100 dark:bg-neutral-900">
                     {imageUrl ? (
-                      <motion.img
-                        whileHover={{ scale: 1.1 }}
-                        transition={{ duration: 0.4 }}
+                      <img
                         src={imageUrl}
                         alt={category.name}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-black dark:bg-white text-white dark:text-black font-extrabold text-xl">
@@ -102,10 +68,10 @@ const CategoryShowcase = () => {
                     {category.name}
                   </span>
                 </Link>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

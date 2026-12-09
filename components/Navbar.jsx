@@ -106,12 +106,13 @@ const Navbar = () => {
   };
   
   const handleSearchInputChange = (e) => {
-    setSearchQuery(e.target.value);
-    setIsSearchFocused(e.target.value.trim() !== '');
+    const val = e.target.value;
+    setSearchQuery(val);
+    setIsSearchFocused(val.trim() !== '');
   }
 
   const handleSearchFocus = () => {
-    if (searchQuery.trim()) {
+    if (searchQuery.trim() !== '') {
         setIsSearchFocused(true);
     }
   }
